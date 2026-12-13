@@ -135,23 +135,39 @@ struct RestaurantListView: View {
 
     private var verdictFilterStrip: some View {
         let counts = Dictionary(restaurants.map { ($0.verdict, 1) }, uniquingKeysWith: +)
-        let columns = [GridItem(.adaptive(minimum: 105), spacing: 8)]
 
-        return LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
-            filterChip(title: "Todos (\(restaurants.count))", isSelected: catalog.filter.selectedVerdict == nil) {
-                catalog.filter.selectedVerdict = nil
+        return ViewThatFits(in: .horizontal) {
+            // Try horizontal grid first (wider minimum)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 8)], alignment: .leading, spacing: 8) {
+                filterChips(counts: counts)
             }
 
-            ForEach(Verdict.allCases) { verdict in
-                let count = counts[verdict, default: 0]
-                filterChip(
-                    title: "\(verdict.title) (\(count))",
-                    systemImage: verdict.systemImage,
-                    tint: verdict.tintColor,
-                    isSelected: catalog.filter.selectedVerdict == verdict
-                ) {
-                    catalog.filter.selectedVerdict = (catalog.filter.selectedVerdict == verdict) ? nil : verdict
+            // Fallback: horizontal scrolling chips
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    filterChips(counts: counts)
                 }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 4)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func filterChips(counts: [Verdict: Int]) -> some View {
+        filterChip(title: "Todos (\(restaurants.count))", isSelected: catalog.filter.selectedVerdict == nil) {
+            catalog.filter.selectedVerdict = nil
+        }
+
+        ForEach(Verdict.allCases) { verdict in
+            let count = counts[verdict, default: 0]
+            filterChip(
+                title: "\(verdict.title) (\(count))",
+                systemImage: verdict.systemImage,
+                tint: verdict.tintColor,
+                isSelected: catalog.filter.selectedVerdict == verdict
+            ) {
+                catalog.filter.selectedVerdict = (catalog.filter.selectedVerdict == verdict) ? nil : verdict
             }
         }
     }

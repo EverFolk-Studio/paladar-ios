@@ -9,6 +9,8 @@ struct VerdictBadge: View {
         Label {
             if !compact {
                 Text(verdict.title)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
             }
         } icon: {
             Image(systemName: verdict.systemImage)

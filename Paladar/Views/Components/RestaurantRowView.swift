@@ -4,6 +4,11 @@ import SwiftUI
 struct RestaurantRowView: View {
     let restaurant: Restaurant
     @State private var thumbnailImage: Image?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isAccessibilitySize: Bool {
+        dynamicTypeSize.isAccessibilitySize
+    }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -12,26 +17,40 @@ struct RestaurantRowView: View {
             thumbnail
 
             VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .center, spacing: 8) {
-                    Text(restaurant.name)
-                        .font(.headline.weight(.bold))
-                        .foregroundStyle(.white)
-                        .lineLimit(1)
+                if isAccessibilitySize {
+                    // Stack verdict badge below title at accessibility sizes
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(restaurant.name)
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.white)
+                            .lineLimit(1)
 
-                    Spacer(minLength: 4)
+                        VerdictBadge(verdict: restaurant.verdict, compact: true)
+                    }
+                } else {
+                    // Compact horizontal layout with verdict inline
+                    HStack(alignment: .center, spacing: 8) {
+                        Text(restaurant.name)
+                            .font(.headline.weight(.bold))
+                            .foregroundStyle(.white)
+                            .lineLimit(1)
 
-                    Label(restaurant.verdict.title, systemImage: restaurant.verdict.systemImage)
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 4)
-                        .background(Color.white.opacity(0.22), in: Capsule())
+                        Spacer(minLength: 4)
+
+                        Label(restaurant.verdict.title, systemImage: restaurant.verdict.systemImage)
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 4)
+                            .background(Color.white.opacity(0.22), in: Capsule())
+                    }
                 }
 
                 HStack(spacing: 5) {
                     Text(restaurant.cuisine)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color.white.opacity(0.88))
+                        .lineLimit(1)
 
                     Text("•")
                         .foregroundStyle(Color.white.opacity(0.55))
@@ -39,6 +58,7 @@ struct RestaurantRowView: View {
                     Text(restaurant.priceRange.rawValue)
                         .font(.subheadline.monospacedDigit())
                         .foregroundStyle(Color.white.opacity(0.88))
+                        .lineLimit(1)
 
                     if !restaurant.neighborhood.isEmpty {
                         Text("•")

@@ -6,6 +6,7 @@ import SwiftUI
 struct RestaurantDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     let restaurant: Restaurant
 
@@ -125,22 +126,45 @@ struct RestaurantDetailView: View {
 
     private var headerMetadata: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .center) {
-                VerdictBadge(verdict: restaurant.verdict)
+            // Verdict + cuisine + price pills - stack vertically at accessibility sizes
+            ViewThatFits(in: .horizontal) {
+                // Compact horizontal layout
+                HStack(alignment: .center, spacing: 8) {
+                    VerdictBadge(verdict: restaurant.verdict)
 
-                Text(restaurant.cuisine)
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(.fill.tertiary, in: Capsule())
+                    Text(restaurant.cuisine)
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(.fill.tertiary, in: Capsule())
 
-                Text(restaurant.priceRange.rawValue)
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(.fill.tertiary, in: Capsule())
+                    Text(restaurant.priceRange.rawValue)
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(.fill.tertiary, in: Capsule())
 
-                Spacer()
+                    Spacer(minLength: 0)
+                }
+
+                // Stacked layout for accessibility sizes
+                VStack(alignment: .leading, spacing: 6) {
+                    VerdictBadge(verdict: restaurant.verdict)
+
+                    HStack(spacing: 8) {
+                        Text(restaurant.cuisine)
+                            .font(.caption.weight(.semibold))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(.fill.tertiary, in: Capsule())
+
+                        Text(restaurant.priceRange.rawValue)
+                            .font(.caption.weight(.semibold))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(.fill.tertiary, in: Capsule())
+                    }
+                }
             }
 
             if !restaurant.neighborhood.isEmpty {
@@ -156,7 +180,11 @@ struct RestaurantDetailView: View {
     }
 
     private var quickActions: some View {
-        let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+        let isAccessibility = dynamicTypeSize.isAccessibilitySize
+        let columns = isAccessibility
+            ? [GridItem(.flexible(), spacing: 10)]
+            : [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+
         return LazyVGrid(columns: columns, spacing: 10) {
             if let coordinate = restaurant.coordinate {
                 Button {
