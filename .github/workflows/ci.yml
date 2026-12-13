@@ -32,8 +32,24 @@ jobs:
 
       - name: Build and run unit tests
         run: |
+          SIM_ID=$(python3 -c '
+          import json, subprocess
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          for runtime, devices in sorted(data.get("devices", {}).items(), reverse=True):
+              if "iOS" not in runtime:
+                  continue
+              for dev in devices:
+                  if dev.get("isAvailable") and "iPhone" in dev.get("name", ""):
+                      print(dev["udid"])
+                      raise SystemExit(0)
+          ' || true)
+          if [ -z "$SIM_ID" ]; then
+            echo "No available iPhone simulator found" >&2
+            exit 1
+          fi
+          echo "Using simulator UDID: $SIM_ID"
           xcodebuild test \
             -project Paladar.xcodeproj \
             -scheme Paladar \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
             CODE_SIGNING_ALLOWED=NO
