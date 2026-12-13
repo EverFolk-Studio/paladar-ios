@@ -68,7 +68,7 @@ struct PrivacyInfoSheet: View {
                     )
                     if let contactMailURL = URL(string: "mailto:contact@everfolkstudio.es") {
                         Link(destination: contactMailURL) {
-                            Label("Contacto y DMCA (contact@everfolkstudio.es)", systemImage: "envelope")
+                            Label("Contacto (contact@everfolkstudio.es) · DMCA (copyright@everfolkstudio.es)", systemImage: "envelope")
                         }
                     }
                 }

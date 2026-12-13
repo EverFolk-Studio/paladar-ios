@@ -21,5 +21,5 @@ Paladar está diseñada con la privacidad como principio fundamental.
 Si tienes preguntas sobre esta política de privacidad, necesitas soporte o deseas enviar una notificación de derechos de autor (DMCA):
 - **Empresa / Desarrollador:** EverFolk Studio
 - **Correo de contacto:** [contact@everfolkstudio.es](mailto:contact@everfolkstudio.es)
-- **Notificaciones DMCA:** [contact@everfolkstudio.es](mailto:contact@everfolkstudio.es)
+- **Notificaciones DMCA:** [copyright@everfolkstudio.es](mailto:copyright@everfolkstudio.es)
 - **Soporte en GitHub:** https://github.com/EverFolk-Studio/paladar-ios/issues
