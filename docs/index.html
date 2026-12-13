@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Paladar iOS — Diario Gastronómico Privado con SwiftData y MapKit</title>
+  <meta name="description" content="Aplicación nativa iOS en Swift 6, SwiftUI, SwiftData y MapKit para guardar restaurantes, platos recomendados, visitas y mapa privado en tu iPhone." />
+  <link rel="canonical" href="https://everfolk-studio.github.io/paladar-ios/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Paladar iOS — Diario Gastronómico Privado" />
+  <meta property="og:description" content="Guarda restaurantes con pases estilo Apple Wallet, platos recomendados, historial de visitas y mapa interactivo en tu iPhone." />
+  <meta property="og:url" content="https://everfolk-studio.github.io/paladar-ios/" />
+  <meta property="og:image" content="https://everfolk-studio.github.io/paladar-ios/assets/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Paladar iOS — Diario Gastronómico Privado" />
+  <meta name="twitter:description" content="Aplicación nativa iOS en Swift 6, SwiftUI, SwiftData y MapKit para recordar qué pedir y dónde repetir." />
+  <meta name="twitter:image" content="https://everfolk-studio.github.io/paladar-ios/assets/icon.png" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="./" class="brand">
+        <img src="assets/icon.png" alt="Paladar" class="brand-icon" width="34" height="34" />
+        <span>Paladar iOS</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#privacidad">Privacidad</a>
+        <a href="#compilar">Compilar</a>
+      </nav>
+      <a href="https://github.com/EverFolk-Studio/paladar-ios" target="_blank" rel="noopener noreferrer" class="btn btn-sm">
+        Ver en GitHub
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">Swift 6 · SwiftUI · SwiftData · MapKit · CoreSpotlight</div>
+        <h1>Tu guía privada de restaurantes, platos favoritos y visitas que merecen repetir.</h1>
+        <p class="lead">
+          Guarda cada restaurante que visitas con pases estilo Apple Wallet, anota qué pedir la próxima vez, explora tus sitios sobre Apple Maps y mantén todos tus datos cifrados en tu dispositivo.
+        </p>
+        <div class="actions">
+          <a href="#compilar" class="btn btn-primary">Compilar con XcodeGen</a>
+          <a href="#funciones" class="btn">Explorar funciones</a>
+        </div>
+      </div>
+
+      <div class="phones-showcase">
+        <div class="phone-frame">
+          <img src="screenshots/01-wallet-list.webp" alt="Diario de restaurantes estilo Apple Wallet" width="414" height="900" loading="lazy" />
+        </div>
+        <div class="phone-frame offset">
+          <img src="screenshots/02-interactive-map.webp" alt="Mapa interactivo con MapKit" width="414" height="900" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funciones" class="container block">
+    <h2 class="section-title">Diseñada para recordar los mejores sitios</h2>
+    <p class="section-sub">Sin redes sociales ni reseñas públicas: solo tu criterio gastronómico y el de los tuyos.</p>
+    <div class="cards-3">
+      <div class="feature-card">
+        <h3>Valoración en 4 Niveles</h3>
+        <p>Clasifica cada sitio en Repetiría, Por probar, Me gustó o No me gustó, con registro histórico de visitas (VisitLog).</p>
+      </div>
+      <div class="feature-card">
+        <h3>Wallet + Liquid Glass</h3>
+        <p>Pases apilados por valoración, resumen bento interactivo, Modo Oscuro nativo y selector aleatorio ¿Dónde vamos hoy?.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Búsqueda y Mapa MapKit</h3>
+        <p>Autocompletado de restaurantes por proximidad, pines por valoración, UserAnnotation, llamada directa y ruta en Maps.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Filtros y CoreSpotlight</h3>
+        <p>Filtra por cocina, precio (€ – €€€€), barrio o plato y abre fichas desde Spotlight con interruptor de privacidad.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Fotos Optimizadas</h3>
+        <p>Adjunta fotos desde la galería con PhotosPicker, compresión JPEG con ImageIO y miniaturas asíncronas en caché.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Backup JSON Protegido</h3>
+        <p>Exporta tu historial completo de restaurantes, visitas y teléfonos en JSON con protección NSFileProtectionComplete.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacidad" class="band">
+    <div class="container two-col">
+      <div>
+        <h2 class="section-title">Arquitectura nativa y privacidad real</h2>
+        <p class="section-lead">
+          Proyecto generado desde <code class="mono">project.yml</code> con XcodeGen para iOS 17+ y Swift 6 con concurrencia estricta.
+        </p>
+      </div>
+      <ul class="check-list">
+        <li><span class="check-mark">✓</span><span>Almacenamiento privado SwiftData protegido con <code class="mono">NSFileProtectionComplete</code>.</span></li>
+        <li><span class="check-mark">✓</span><span>Validación estricta HTTPS (sin credenciales embebidas) y teléfonos en formato E.164.</span></li>
+        <li><span class="check-mark">✓</span><span>Cero analítica, cero rastreadores y <code class="mono">PrivacyInfo.xcprivacy</code> declarado.</span></li>
+        <li><span class="check-mark">✓</span><span>Suite automatizada con Swift Testing (<code class="mono">9/9</code> tests en CI).</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="compilar" class="container block">
+    <div class="build-head">
+      <div>
+        <h2 class="section-title">Compilar en local con XcodeGen</h2>
+        <p class="section-meta">Requiere Xcode 16+ e iOS 17.0+.</p>
+      </div>
+      <button id="copy-btn" type="button" class="btn btn-sm">Copiar comando</button>
+    </div>
+    <pre id="build-cmd" class="mono">git clone https://github.com/EverFolk-Studio/paladar-ios.git
+cd paladar-ios
+xcodegen generate
+open Paladar.xcodeproj</pre>
+  </section>
+
+  <footer>
+    © 2026 EverFolk Studio · Paladar iOS ·
+    <a href="https://github.com/EverFolk-Studio/paladar-ios/blob/main/PrivacyPolicy.md" target="_blank" rel="noopener noreferrer">Política de Privacidad</a> ·
+    <a href="https://github.com/EverFolk-Studio/paladar-ios/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia y Términos (MIT)</a> ·
+    <a href="mailto:contact@everfolkstudio.es">Contacto y DMCA</a> ·
+    <a href="https://github.com/EverFolk-Studio/paladar-ios/issues" target="_blank" rel="noopener noreferrer">Soporte</a>
+  </footer>
+</body>
+</html>
