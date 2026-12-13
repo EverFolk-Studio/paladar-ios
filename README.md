@@ -36,9 +36,9 @@
 
 <div align="center">
 
-| Diario estilo Apple Wallet + Bento | Mapa interactivo con MapKit |
-| :---: | :---: |
-| <img src="docs/screenshots/01-wallet-list.webp" alt="Lista de restaurantes estilo Wallet" width="290" /> | <img src="docs/screenshots/02-interactive-map.webp" alt="Mapa interactivo de restaurantes" width="290" /> |
+| Diario Wallet + Bento | Mapa interactivo | Ficha de detalle | Nuevo restaurante |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01-wallet-list.webp" alt="Lista de restaurantes estilo Wallet" width="200" /> | <img src="docs/screenshots/02-interactive-map.webp" alt="Mapa interactivo de restaurantes" width="200" /> | <img src="docs/screenshots/03-restaurant-detail.webp" alt="Ficha de detalle del restaurante" width="200" /> | <img src="docs/screenshots/04-new-restaurant.webp" alt="Formulario nuevo restaurante" width="200" /> |
 
 </div>
 
