@@ -1,4 +1,8 @@
 <div align="center">
+  <img src="https://raw.githubusercontent.com/EverFolk-Studio/paladar-ios/main/assets/banner.png" alt="paladar-ios" width="100%" />
+</div>
+
+<div align="center">
 
 <img src="Paladar/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="Paladar App Icon" width="112" style="border-radius: 24px;" />
 
